@@ -22,6 +22,31 @@ body{
     align-items: center;
     z-index: 100;
 }
+.home {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 10%;
+    min-height: 100vh;
+}
+
+.home-content {
+    max-width: 50%;
+}
+
+.home-img {
+    max-width: 28%;
+}
+
+.home-img img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 50%; /* Make it round (optional) */
+    border: 4px solid #00eeff; /* Border color (optional) */
+}
+
+
 .logo{
     position: relative;
     font-size: 35px;
@@ -136,12 +161,16 @@ body{
     color: #0ef;
     font-size: 35px;
 }
-.about{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    align-items: center;
-    gap: 1.5rem;
+.about {
+    width: 100%;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    margin-top: 80px;
 }
+
 .about-img img{
     padding-bottom: 20%;
     max-width: 630px;
@@ -256,6 +285,25 @@ section{
     padding: 75px 90px;
     margin-left: 120px;
 }
+
+.btn {
+  display: inline-block;
+  padding: 10px 25px;
+  background: #007bff;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+
+
+.btn:hover {
+  background: #0056b3;
+}
+
 .heading1{
     text-align: center;
     text-decoration: underline;
@@ -323,6 +371,16 @@ section{
 .progress-line.react span{
     width: 80%;
 }
+.progress-line.sql span{
+    width: 85%;
+}
+.progress-line.java span{
+    width: 80%;
+}
+.progress-line.cpp span{
+    width: 75%;
+}
+
 .progress-line span::after{
     position: absolute;
     padding: 1px 8px;
@@ -335,6 +393,18 @@ section{
     animation: showText 0.5s 1s linear forwards;
     opacity: 0;
 }
+
+.progress-line.sql span::after{
+    content: "85%";
+}
+.progress-line.java span::after{
+    content: "80%";
+}
+.progress-line.cpp span::after{
+    content: "75%";
+}
+
+
 .progress-line.html span::after{
     content: "90%";
 }
@@ -716,5 +786,117 @@ section{
     100%{
         transform: translateY(0px);
         opacity: 1;
+    }
+}
+
+.education {
+    padding: 100px 10%;
+    background: #0a0f18;
+    color: #fff;
+}
+
+.education .heading {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 50px;
+}
+
+.education .heading span {
+    color: #00eeff;
+}
+
+/* Timeline container */
+.timeline {
+    position: relative;
+    margin: auto;
+    padding: 20px 0;
+    max-width: 900px;
+}
+
+/* Center line */
+.timeline:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    background: #00eeff;
+    transform: translateX(-50%);
+}
+
+/* Timeline box */
+.timeline-box {
+    position: relative;
+    width: 48%;
+    padding: 25px;
+    margin: 30px 0;
+    background: rgba(0,255,255,0.08);
+    border: 1px solid #00eeff;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+/* Left side items */
+.timeline-box:nth-child(odd) {
+    left: 0;
+}
+
+/* Right side items */
+.timeline-box:nth-child(even) {
+    left: 52%;
+}
+
+/* Hover glow */
+.timeline-box:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 0 15px #00eeff;
+}
+
+/* Icon ball */
+.timeline-box .icon {
+    position: absolute;
+    top: -15px;
+    left: -20px;
+    background: #00eeff;
+    color: #000;
+    padding: 10px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+/* Year label */
+.timeline-box .year {
+    color: #00eeff;
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+/* Titles */
+.timeline-box h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.timeline-box p {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* ✅ Responsive Fix */
+@media (max-width: 768px) {
+    .timeline:before {
+        left: 15px;
+    }
+
+    .timeline-box {
+        width: 90%;
+        left: 30px !important;
+    }
+
+    .timeline-box .icon {
+        left: -25px;
     }
 }
